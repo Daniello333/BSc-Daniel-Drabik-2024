@@ -21,6 +21,7 @@ For n-pentadecane, the calculated density with OPLS/AA 2022 was **768.962 kg/m³
 | Path | Contents |
 | --- | --- |
 | [`Podsumowanie.md`](Podsumowanie.md) | Numerical results, simulation parameters and reference comparisons |
+| [`REFERENCES.md`](REFERENCES.md) | Published force-field literature and DOI links |
 | [`Wykresy/`](Wykresy/) | Density and energy plots with Python plotting scripts |
 | [`Density_Results/`](Density_Results/) | Density calculations |
 | [`VaporizationEnthalpy_Results/`](VaporizationEnthalpy_Results/) | Vaporization enthalpy calculations |
