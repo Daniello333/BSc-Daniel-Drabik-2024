@@ -1,45 +1,35 @@
-# Molecular dynamics of liquid n-alkanes — BSc research
+# Molecular dynamics of liquid n-alkanes
 
-**BSc thesis (2024), Bioinformatics — Jagiellonian University**
+**BSc research · Jagiellonian University · GROMACS 2022.4**
 
-This repository contains research notes, simulation inputs, results and figures for a molecular-dynamics comparison of **n-octane, n-dodecane and n-pentadecane** using several classical force-field parameterizations.
+This project compares molecular-dynamics predictions for **n-octane, n-dodecane and n-pentadecane** using OPLS/AA (1996, 2013 and 2022 parameterizations) and CHARMM36 force fields.
 
-## Research objective
+## Research question
 
-Evaluate how force-field choice influences selected thermodynamic and kinetic properties of liquid n-alkanes, and compare simulation-derived values with available literature or experimental references.
+How does force-field selection affect the simulated density, enthalpy of vaporization and translational diffusion of liquid n-alkanes?
 
-**Systems:** n-octane, n-dodecane, n-pentadecane  
-**Force fields:** OPLS/AA (1996, 2013, 2022 parameterizations) and CHARMM36  
-**Simulation engine:** GROMACS 2022.4  
-**Example production settings:** 298.15 K, 2 fs integration step, 100 ns production runs (consult individual simulation files for system-specific settings)
+Production simulations used a target temperature of 298.15 K, a 2 fs integration timestep and 100 ns trajectories. System sizes and specific configurations vary by force field; the original simulation inputs are retained under [`data/`](data/).
 
-## Analysis
+## Selected result
 
-- Liquid density
-- Enthalpy of vaporization
-- Translational diffusion
-- Force-field and reference-data comparison
+For n-pentadecane, the calculated density with OPLS/AA 2022 was **768.962 kg/m³**, compared with a reference of **765 kg/m³**. Results for the other force fields, n-octane and n-dodecane, together with additional properties, are documented in [`Podsumowanie.md`](Podsumowanie.md).
 
-**Example result:** for n-pentadecane, the [project summary](Podsumowanie.md) records a density of **768.962 kg/m³** under OPLS/AA 2022, against a reference value of **765 kg/m³**. This is one result, not a general claim that one force field performs best for every observable.
+![Density analysis with OPLS/AA 2022](Wykresy/OPLS_NEW/Density/OPLS_NEW_densityplot.png)
 
-## Repository guide
+## Repository contents
 
-| Location | Description |
+| Path | Contents |
 | --- | --- |
-| [`Podsumowanie.md`](Podsumowanie.md) | Simulation settings, selected numerical results and comparisons |
-| [`Dziennik_Licencjacki.md`](Dziennik_Licencjacki.md) | Research log and historical development notes (in Polish) |
-| [`Density_Results/`](Density_Results/) | Density analysis outputs |
-| [`VaporizationEnthalpy_Results/`](VaporizationEnthalpy_Results/) | Enthalpy-of-vaporization outputs |
-| [`Dyfuzja_Translacyjna_Wyniki/`](Dyfuzja_Translacyjna_Wyniki/) | Translational-diffusion outputs |
-| [`Wykresy/`](Wykresy/) | Plots and visualization |
-| [`data/`](data/) | Research data and simulation-related files |
+| [`Podsumowanie.md`](Podsumowanie.md) | Numerical results, simulation parameters and reference comparisons |
+| [`Wykresy/`](Wykresy/) | Density and energy plots with Python plotting scripts |
+| [`Density_Results/`](Density_Results/) | Density calculations |
+| [`VaporizationEnthalpy_Results/`](VaporizationEnthalpy_Results/) | Vaporization enthalpy calculations |
+| [`Dyfuzja_Translacyjna_Wyniki/`](Dyfuzja_Translacyjna_Wyniki/) | Translational diffusion calculations |
+| [`data/`](data/) | Molecular-dynamics inputs and topologies |
+| [`Dziennik_Licencjacki.md`](Dziennik_Licencjacki.md) | Laboratory notes and research log (Polish) |
 
-## Reproducibility note
+## Reproduction
 
-This is an **archived academic research repository**, not a one-command software package. Full reproduction requires GROMACS, compatible force-field and topology files, hardware/time for molecular dynamics, and review of system-specific inputs. Some original files and notes are retained in the form used during the thesis; the historical research log should not be interpreted as current instructions.
-
-## Skills demonstrated
-
-Molecular modeling · simulation design · GROMACS · numerical analysis · validation against reference data · scientific reporting
+Reproducing the simulations requires GROMACS, the relevant force-field files and sufficient compute resources. The repository retains experimental input files and intermediate outputs, rather than a fully automated simulation workflow.
 
 **Author:** Daniel Drabik
